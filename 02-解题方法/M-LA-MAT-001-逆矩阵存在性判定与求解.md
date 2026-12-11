@@ -168,56 +168,60 @@ I_2.
 $$
 因此答案正确。
 
-## 七、完整示范：高阶增广矩阵求逆
+## 七、完整示范：三阶增广矩阵求逆
 
 求
 $$
-A=\begin{pmatrix}1&1\\1&2\end{pmatrix}
+A=\begin{pmatrix}
+1&1&0\\
+0&1&1\\
+0&1&2
+\end{pmatrix}
 $$
 的逆矩阵。
 
 先写
 $$
-(A\mid I_2)=
+(A\mid I_3)=
 \left(
-\begin{array}{cc|cc}
-1&1&1&0\\
-1&2&0&1
+\begin{array}{ccc|ccc}
+1&1&0&1&0&0\\
+0&1&1&0&1&0\\
+0&1&2&0&0&1
 \end{array}
 \right).
-$$
-执行
-$$
-R_2\leftarrow R_2-R_1
-$$
-得到
-$$
-\left(
-\begin{array}{cc|cc}
-1&1&1&0\\
-0&1&-1&1
-\end{array}
-\right).
-$$
-再执行
-$$
-R_1\leftarrow R_1-R_2
-$$
-得到
-$$
-\left(
-\begin{array}{cc|cc}
-1&0&2&-1\\
-0&1&-1&1
-\end{array}
-\right).
-$$
-左块为单位矩阵，所以
-$$
-A^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.
 $$
 
-**特别提醒：** 如果只对左块做行变换，右块就不再代表逆矩阵；必须将每个行操作同步施加到完整增广矩阵。
+依次执行
+$$
+R_3\leftarrow R_3-R_2,
+\qquad
+R_2\leftarrow R_2-R_3,
+\qquad
+R_1\leftarrow R_1-R_2,
+$$
+注意每一步都使用**刚刚更新后的行**，并且操作作用于完整增广矩阵，最终得到
+$$
+\left(
+\begin{array}{ccc|ccc}
+1&0&0&1&-2&1\\
+0&1&0&0&2&-1\\
+0&0&1&0&-1&1
+\end{array}
+\right).
+$$
+
+因此
+$$
+A^{-1}=
+\begin{pmatrix}
+1&-2&1\\
+0&2&-1\\
+0&-1&1
+\end{pmatrix}.
+$$
+
+检查 $AA^{-1}=I_3$，结果成立。
 
 ## 八、常见失误与切换规则
 
@@ -278,10 +282,7 @@ $$
 
 1. 可逆，秩为 4。
 2. 不存在；秩小于 3。
-3. $\det A=1$，故
-$$
-A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}.
-$$
+3. $\det A=1$，故 $A^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$。
 4. $B^{-1}A^{-1}$。
 5. $(A^{-1})^T$。
 6. 不能；仍需检查方程组相容性。
